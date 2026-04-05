@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Matrix Planner</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Personal Matrix Planner</h1>
+      <div class="controls">
+        <label for="matrixSelect">Matrix</label>
+        <select id="matrixSelect"></select>
+        <button type="button" id="focusBtn">Focus Mode</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <h2>Add Task</h2>
+        <form id="taskForm">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="120" required />
+
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" maxlength="400"></textarea>
+
+          <label for="quadrant">Quadrant</label>
+          <select id="quadrant" name="quadrant"></select>
+
+          <button type="submit">Create Task</button>
+        </form>
+
+        <section class="summary">
+          <h3>Current Matrix Summary</h3>
+          <ul id="summary"></ul>
+        </section>
+        <section class="summary">
+          <h3>Total Overview</h3>
+          <ul id="totalSummary"></ul>
+        </section>
+        <section class="summary">
+          <h3>Shortcuts</h3>
+          <ul>
+            <li>N: New task</li>
+            <li>1-4: Move selected task to quadrant</li>
+            <li>D: Mark selected task done/undone</li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="axis axis-y" id="yAxis"></div>
+        <div class="axis axis-x" id="xAxis"></div>
+        <div class="matrix-grid" id="matrixGrid"></div>
+      </section>
+    </main>
+
+    <section class="focus-screen" id="focusScreen" aria-hidden="true">
+      <div class="clock-grid">
+        <article class="timer-clock">
+          <h2>Focus</h2>
+          <div class="clock-ring ring-focus" id="ring-focus" style="--progress: 0">
+            <span id="time-focus">25:00</span>
+          </div>
+          <div class="timer-actions">
+            <button type="button" data-action="start" data-timer="focus">Start</button>
+            <button type="button" data-action="reset" data-timer="focus">Reset</button>
+          </div>
+        </article>
+        <article class="timer-clock">
+          <h2>Short Break</h2>
+          <div class="clock-ring ring-short" id="ring-short" style="--progress: 0">
+            <span id="time-short">05:00</span>
+          </div>
+          <div class="timer-actions">
+            <button type="button" data-action="start" data-timer="short">Start</button>
+            <button type="button" data-action="reset" data-timer="short">Reset</button>
+          </div>
+        </article>
+        <article class="timer-clock">
+          <h2>Long Break</h2>
+          <div class="clock-ring ring-long" id="ring-long" style="--progress: 0">
+            <span id="time-long">15:00</span>
+          </div>
+          <div class="timer-actions">
+            <button type="button" data-action="start" data-timer="long">Start</button>
+            <button type="button" data-action="reset" data-timer="long">Reset</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <template id="taskCardTemplate">
+      <article class="task-card" draggable="true">
+        <h4 class="task-title"></h4>
+        <p class="task-desc"></p>
+        <div class="task-actions">
+          <label class="check-row">
+            <input class="done-checkbox" type="checkbox" />
+            <span>Done</span>
+          </label>
+          <button class="delete-btn" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

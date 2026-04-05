@@ -1,0 +1,386 @@
+:root {
+  --bg: #f4f8ff;
+  --panel: #ffffff;
+  --accent: #1f6feb;
+  --accent-soft: #dbe8ff;
+  --text: #152033;
+  --muted: #51617b;
+  --border: #d4dff5;
+  --q1: #ffe1dd;
+  --q2: #fff4cf;
+  --q3: #dff7e8;
+  --q4: #e1ecff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top right, #e8efff, var(--bg) 45%);
+  min-height: 100vh;
+}
+
+body.focus-mode {
+  background: #05070d;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(2px);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#focusBtn {
+  background: #0f7b6c;
+}
+
+select,
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.form-panel h2,
+.summary h3 {
+  margin: 0 0 0.75rem;
+}
+
+#taskForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+input,
+textarea,
+select {
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+button {
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+.summary {
+  margin-top: 1rem;
+}
+
+.summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.board-panel {
+  position: relative;
+  min-height: 72vh;
+}
+
+.axis {
+  position: absolute;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.axis-y {
+  left: 0.4rem;
+  top: 50%;
+  transform: rotate(-90deg) translateX(-50%);
+  transform-origin: left top;
+}
+
+.axis-x {
+  left: 50%;
+  bottom: 0.3rem;
+  transform: translateX(-50%);
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.7rem;
+  min-height: 68vh;
+}
+
+.quadrant {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 250px;
+}
+
+.quadrant.q1 {
+  background: var(--q1);
+}
+
+.quadrant.q2 {
+  background: var(--q2);
+}
+
+.quadrant.q3 {
+  background: var(--q3);
+}
+
+.quadrant.q4 {
+  background: var(--q4);
+}
+
+.quadrant h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.drop-zone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.task-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #c9d5f1;
+  border-radius: 10px;
+  padding: 0.5rem;
+}
+
+.task-card.dragging {
+  opacity: 0.5;
+}
+
+.task-card.selected {
+  border: 2px solid #0e3f9a;
+}
+
+.task-card.done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.task-desc {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+}
+
+.task-actions {
+  margin-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.task-actions button {
+  font-size: 0.78rem;
+  padding: 0.35rem;
+}
+
+.task-actions .delete-btn {
+  background: #d93f3f;
+  min-width: 74px;
+}
+
+.check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.done-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #18794e;
+}
+
+.quadrant.drag-over {
+  outline: 2px dashed #294eab;
+  outline-offset: 2px;
+}
+
+.focus-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #11192b 0%, #05070d 58%);
+  color: #dce6ff;
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.clock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 1.1rem;
+  width: min(1100px, 100%);
+}
+
+.timer-clock {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(206, 222, 255, 0.18);
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.timer-clock h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+  color: #f0f6ff;
+}
+
+.clock-ring {
+  --progress: 0;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 0.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--ring-color) calc(var(--progress) * 1%), rgba(255, 255, 255, 0.1) 0);
+  position: relative;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.clock-ring::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: #0a1020;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.clock-ring span {
+  position: relative;
+  z-index: 1;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ring-focus {
+  --ring-color: #62d3ff;
+}
+
+.ring-short {
+  --ring-color: #8de193;
+}
+
+.ring-long {
+  --ring-color: #ffcb7b;
+}
+
+.focus-screen .timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.focus-screen .timer-actions button {
+  padding: 0.45rem 0.8rem;
+  background: #1b2f5d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.focus-mode .topbar,
+body.focus-mode .layout {
+  display: none;
+}
+
+body.focus-mode .focus-screen {
+  display: flex;
+}
+
+@media (max-width: 950px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .board-panel {
+    min-height: 50vh;
+  }
+
+  .matrix-grid {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(170px, auto));
+  }
+
+  .axis-y,
+  .axis-x {
+    display: none;
+  }
+
+  .clock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clock-ring {
+    width: 160px;
+    height: 160px;
+  }
+}
